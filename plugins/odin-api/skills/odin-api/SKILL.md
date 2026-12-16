@@ -14,7 +14,7 @@ description: >-
   the api", "odin token", "call the odin backend", "rentredi", "rentredi
   connection", "which rentredi connections are broken", "reconnect rentredi",
   "run a cloud skill on a ticket", "dispatch claude code / codex on a ticket",
-  "cloud session".
+  "cloud session", "call a business", "Odin outbound call", "phone tree".
 ---
 
 # Odin REST API
@@ -24,6 +24,14 @@ Drive the Odin (support-platform) REST API with a **Personal Access Token
 $ODIN_API_TOKEN`. The token authenticates **as the user who issued it**, with
 that user's live role/permissions — so it can do through the API exactly what
 that user can do in the dashboard, and no more.
+
+## Agent calling (any authenticated HTTP-capable runtime)
+
+To ask a business a question by phone, see [Odin agent calling](references/agent-calling.md).
+Use **only** the dedicated call key for a call-only integration (not the PAT preflight
+or wrapper below). Prepare, check, or cancel one proposal. Never approve one, dial
+the generic click-to-call route, or put provider credentials in an agent. Live
+calling requires separate setup and human review in Odin. A simulation is not a call.
 
 ## 1. One-time setup
 

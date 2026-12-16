@@ -1,7 +1,7 @@
 {
   "name": "odin-api",
   "description": "Drive the Odin REST API from Claude — tickets, customers, contacts, RMM agents, analytics, invoices and agreements — authenticated as you with your own permissions.",
-  "version": "16.24.0",
+  "version": "16.25.0",
   "homepage": "https://www.odinhelp.com/skill/",
   "repository": "https://github.com/RivetedTech/odin-claude-plugin",
   "license": "MIT",

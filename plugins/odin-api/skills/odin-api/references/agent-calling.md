@@ -24,11 +24,18 @@ on 401/403 stop and tell the operator, never seek a broader credential.
    spoken. Use the full disclosure returned by Odin; never disguise automation.
    Optional menuIntent allows local menu recognition and bounded IVR choices:
    appointments, hours, operator, sales or support. Omit to skip menu navigation.
-3. POST, replacing this synthetic example including a **fresh UUID per intent**:
+3. POST with an explicit `dispatchMode`: `simulation` for no call, `live` only
+   when the operator requested a production call. Use a **fresh UUID per intent**.
+   Production requires the verified business name in the full approved preamble,
+   the exact workspace backup, and a destination on the workspace's authorized
+   list. If Odin rejects a live proposal, stop and report the reason; never
+   silently replace it with a simulation or another destination.
+   This synthetic example is a simulation:
 
 ```json
 {
   "action":"propose",
+  "dispatchMode":"simulation",
   "requestKey":"646e9d1a-8687-4fcd-9ae0-4037dafb7b12",
   "number":"+18045550123",
   "goal":"Find out when the business opens",
@@ -47,8 +54,9 @@ on 401/403 stop and tell the operator, never seek a broader credential.
    voice, backup, mode and expiry to the user. Direct them to **Phone calls**
    in Odin for review. `pending` requires interactive approval within ten minutes.
    Never invoke approve, reuse an approval or obtain a user's session. `test`
-   means approving a no-call simulation only. A live pilot can call only the
-   single operator-approved line. A changed input requires a fresh proposal.
+   means approving a no-call simulation only. A live review also shows the
+   verified outgoing caller ID and business identity. A changed input, caller ID
+   or policy requires a fresh proposal.
 5. GET with `&dialId=<data.dialId>` for status, every 5–10 seconds at most
    while active. POST `{"action":"cancel","dialId":"...","digest":"..."}` to stop;
    `cancel_requested` is not yet confirmation. Reuse the request key only to
@@ -78,3 +86,13 @@ assistant. This is an AI-generated voice. To allow local transcription of your
 reply, press one. Otherwise please hang up." Use only the caller's authorized
 identity. Odin checks the full identity, disclosure and transcription-consent
 format; invalid wording is rejected, never silently rewritten.
+
+For a production request approved for Fixture Company, a valid example is:
+"Hello. I am Avery, an assistant calling for Fixture Company. You are hearing
+an AI-generated voice. Please press one to consent to local transcription."
+Use the actual configured business name as given by your operator, never the
+example. The editable greeting must include exactly one complete affirmative
+consent sentence and no competing key or digit instructions. The worker only
+dials after the signed-in owner approves and the current routing and permission
+checks succeed. An outage, worker delay or configuration rejection does not
+authorize trying again or asking for extra permissions.
